@@ -1,0 +1,179 @@
+{
+  "model_version": "1.0.0",
+  "created_utc": "2026-07-17T06:45:42.348496+00:00",
+  "source": {
+    "name": "UCI Appliances Energy Prediction",
+    "dataset_id": 374,
+    "doi": "10.24432/C5VC8G",
+    "csv_sha256": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+  },
+  "forecast_horizon": "next 10-minute interval",
+  "target": "Appliances energy use (Wh)",
+  "split_dates": {
+    "train_start": "2016-01-11 17:00:00",
+    "train_end": "2016-04-16 15:00:00",
+    "validation_start": "2016-04-16 15:10:00",
+    "validation_end": "2016-05-07 04:20:00",
+    "test_start": "2016-05-07 04:30:00",
+    "test_end": "2016-05-27 17:50:00"
+  },
+  "feature_timing": "Target is shifted -1 after timestamp sorting; lags are positive shifts; all rolling features aggregate Appliances.shift(1).",
+  "full_features": [
+    "Appliances",
+    "lights",
+    "T1",
+    "RH_1",
+    "T2",
+    "RH_2",
+    "T3",
+    "RH_3",
+    "T4",
+    "RH_4",
+    "T5",
+    "RH_5",
+    "T6",
+    "RH_6",
+    "T7",
+    "RH_7",
+    "T8",
+    "RH_8",
+    "T9",
+    "RH_9",
+    "T_out",
+    "Press_mm_hg",
+    "RH_out",
+    "Windspeed",
+    "Visibility",
+    "Tdewpoint",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "is_weekend",
+    "appliances_lag_1",
+    "appliances_lag_2",
+    "appliances_lag_3",
+    "appliances_lag_6",
+    "appliances_lag_144",
+    "appliances_roll_mean_3",
+    "appliances_roll_std_3",
+    "appliances_roll_mean_6",
+    "appliances_roll_std_6",
+    "appliances_roll_mean_12",
+    "appliances_roll_std_12",
+    "appliances_roll_mean_36",
+    "appliances_roll_std_36",
+    "appliances_roll_mean_144",
+    "appliances_roll_std_144"
+  ],
+  "manual_features": [
+    "Appliances",
+    "T1",
+    "RH_1",
+    "T2",
+    "RH_2",
+    "T_out",
+    "RH_out",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "is_weekend"
+  ],
+  "selected_parameters": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 40,
+    "l2_regularization": 1.0
+  },
+  "metrics": {
+    "last_observed": {
+      "mae_wh": 26.73758865248227,
+      "rmse_wh": 66.83691534084765,
+      "r_squared": 0.459046692018256,
+      "smape_percent": 19.735864875823285
+    },
+    "same_interval_previous_day": {
+      "mae_wh": 52.48902397838568,
+      "rmse_wh": 109.47327145527609,
+      "r_squared": -0.4512531579671266,
+      "smape_percent": 37.12200906328822
+    },
+    "training_only_weekday_slot_average": {
+      "mae_wh": 49.78688147381156,
+      "rmse_wh": 89.20211530615906,
+      "r_squared": 0.036443265653873125,
+      "smape_percent": 39.23706149222859
+    },
+    "hist_gradient_boosting_full": {
+      "mae_wh": 22.49638532571463,
+      "rmse_wh": 59.21964650963618,
+      "r_squared": 0.5753231317161402,
+      "smape_percent": 16.906165827108733
+    },
+    "hist_gradient_boosting_manual_reduced": {
+      "mae_wh": 23.869109944251367,
+      "rmse_wh": 61.85195163496208,
+      "r_squared": 0.5367304027744354,
+      "smape_percent": 18.20177606911429
+    }
+  },
+  "prediction_interval": {
+    "nominal_coverage": 0.9,
+    "test_coverage": 0.9020601148260723,
+    "mean_width_wh": 92.57828509909746
+  },
+  "anomaly_configuration": {
+    "method": "validation positive residual 95th percentile by forecast tercile",
+    "bins": [
+      {
+        "min_forecast": -Infinity,
+        "max_forecast": 55.00465402946247,
+        "positive_residual_q95_wh": 16.821529671111588
+      },
+      {
+        "min_forecast": 55.00465402946247,
+        "max_forecast": 78.59521432146266,
+        "positive_residual_q95_wh": 27.808311095550003
+      },
+      {
+        "min_forecast": 78.59521432146266,
+        "max_forecast": Infinity,
+        "positive_residual_q95_wh": 191.73206027844816
+      }
+    ]
+  },
+  "manual_anomaly_configuration": {
+    "method": "validation positive residual 95th percentile by forecast tercile",
+    "bins": [
+      {
+        "min_forecast": -Infinity,
+        "max_forecast": 54.91251927187332,
+        "positive_residual_q95_wh": 19.567575190812505
+      },
+      {
+        "min_forecast": 54.91251927187332,
+        "max_forecast": 77.41248784528838,
+        "positive_residual_q95_wh": 29.935543839374503
+      },
+      {
+        "min_forecast": 77.41248784528838,
+        "max_forecast": Infinity,
+        "positive_residual_q95_wh": 214.5571404344666
+      }
+    ]
+  },
+  "inference_latency_ms_per_row": 0.9898506923362361,
+  "artifact_size_bytes": 404143,
+  "limitations": [
+    "Training data comes from one sensor-equipped house, so results do not generalize to all buildings.",
+    "The source covers about 4.5 months (January-May 2016), limiting seasonal coverage.",
+    "Batch predictions require compatible sensor names, units, and ten-minute timing.",
+    "Weather inputs must be available and comparable to the source measurements.",
+    "Concept drift from occupants, appliances, tariffs, weather, or sensors requires monitoring and retraining.",
+    "Anomaly indicators are residual-based operational signals, not proof of an equipment fault."
+  ]
+}

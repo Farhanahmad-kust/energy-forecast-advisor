@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.streamlit/secrets.toml
+
+# Raw data is reproducible via src/download_data.py and is not needed at runtime.
+data/raw/*.csv
+data/raw/*.zip
+!data/raw/SOURCE.md
+
+# Keep only deployment-facing processed artifacts.
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/batch_example.csv
+!data/processed/expected_upload_schema.json
+
+# Keep only deployment-facing model artifacts.
+models/*
+!models/.gitkeep
+!models/energy_forecaster.joblib
+!models/model_metadata.json
