@@ -19,6 +19,7 @@ The split is chronological: 70% train, 15% validation, and 15% held-out test. Th
 The full model improves MAE by 15.9% versus the strongest baseline. Its empirical 90% interval covers 90.2% of held-out observations. Peak-demand error is materially higher (123.41 Wh MAE in the top consumption decile), which is shown as a limitation rather than hidden.
 
 Detailed slices, walk-forward windows, tuning results, source checks, uncertainty, and performance are in [reports/MODEL_EVALUATION.md](reports/MODEL_EVALUATION.md) and [reports/evaluation.json](reports/evaluation.json).
+Streanmlit app link to test it .WattWise | Energy Forecast Advisor · Streamlit https://share.google/Nsh494Y4CKlOUr4wM
 
 ## Data
 
