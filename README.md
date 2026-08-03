@@ -3,6 +3,8 @@
 WattWise is a deployment-ready Streamlit prototype that forecasts appliance energy use for the next 10-minute interval. It supports a reduced-input manual form and full-schema CSV sequences, converts forecasts to estimated tariff cost, provides empirical uncertainty, and marks observations that are unusually high relative to validation residuals.
 
 > Scope: this is a prototype for sensor-equipped buildings similar to the single source house. A high-use indicator is not proof of an appliance fault.
+<img width="1917" height="911" alt="image" src="https://github.com/user-attachments/assets/ad00558c-ead8-44ec-97d4-2b4fdcec68fb" />
+
 
 ## Results
 
